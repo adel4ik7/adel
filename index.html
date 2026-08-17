@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Личный расклад Таро по вашему запросу" />
+    <title>Арканум — личный расклад Таро</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="stars" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="#">АРКАНУМ <span>✦</span></a>
+      <p>Тихое пространство для важных вопросов</p>
+    </header>
+
+    <main>
+      <section class="hero" id="intro">
+        <div class="eyebrow"><span></span> ПЕРСОНАЛЬНЫЙ РАСКЛАД <span></span></div>
+        <h1>Услышьте то, что уже<br /><em>знает ваша интуиция</em></h1>
+        <p class="lead">Расскажите немного о себе и сформулируйте вопрос.<br />Три аркана подсветят прошлое, настоящее и возможный путь.</p>
+      </section>
+
+      <section class="reading-panel" id="form-panel">
+        <form id="tarot-form">
+          <div class="form-grid">
+            <label>Имя <span>*</span><input id="first-name" name="firstName" required maxlength="40" placeholder="Как к вам обращаться" autocomplete="given-name" /></label>
+            <label>Фамилия <small>по желанию</small><input id="last-name" name="lastName" maxlength="50" placeholder="Поможет настроить расклад" autocomplete="family-name" /></label>
+            <label>Дата рождения <span>*</span><input id="birth-date" name="birthDate" required type="date" autocomplete="bday" /></label>
+            <label>Сфера вопроса <span>*</span>
+              <select id="topic" name="topic" required>
+                <option value="">Выберите сферу</option><option>Отношения</option><option>Карьера и призвание</option><option>Финансы</option><option>Личный путь</option><option>Ближайшее будущее</option>
+              </select>
+            </label>
+          </div>
+          <label class="question-label">Ваш вопрос <span>*</span>
+            <textarea id="question" name="question" required minlength="8" maxlength="240" rows="3" placeholder="Например: на что мне стоит обратить внимание в отношениях сейчас?"></textarea>
+            <small><b id="char-count">0</b> / 240</small>
+          </label>
+          <button class="primary-button" type="submit"><span>ОТКРЫТЬ РАСКЛАД</span><i>✦</i></button>
+          <p class="hint">Не предсказывает судьбу — помогает взглянуть на ситуацию под новым углом</p>
+        </form>
+      </section>
+
+      <section class="result" id="result" hidden aria-live="polite">
+        <div class="eyebrow"><span></span> ВАШ РАСКЛАД <span></span></div>
+        <h2><span id="result-name"></span>, карты отвечают</h2>
+        <p class="asked" id="result-question"></p>
+        <div class="cards" id="cards"></div>
+        <div class="summary"><span class="moon">☾</span><div><h3>Послание расклада</h3><p id="summary-text"></p></div></div>
+        <button class="secondary-button" id="again" type="button">Сделать новый расклад</button>
+      </section>
+    </main>
+    <footer><span>✦</span><p>Используйте карты как инструмент для размышления,<br />а важные решения принимайте самостоятельно.</p><span>✦</span></footer>
+    <script src="app.js"></script>
+  </body>
+</html>
